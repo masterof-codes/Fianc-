@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elena — My Fiancé</title>
+
+<style>
+/* ===== Basic Reset ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html,body{height:100%;background:#060007;color:#fff;overflow:hidden;scroll-behavior:smooth;}
+
+/* ===== PASSWORD GATE ===== */
+#gate{
+  position:fixed;inset:0;
+  background:radial-gradient(circle at center,#ffb6dc,#ff4fa3,#060007);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;
+}
+#gate h1{
+  font-size:3.5rem;font-weight:900;margin-bottom:25px;
+  background:linear-gradient(90deg,#fff,#ffd1ea,#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+#gate input{
+  padding:15px 28px;border:none;border-radius:35px;width:280px;font-size:1.2rem;text-align:center;
+}
+#gate button{
+  margin-top:20px;padding:14px 42px;border:none;border-radius:35px;
+  background:#ff2f92;color:#fff;font-size:1.2rem;cursor:pointer;transition:0.3s;
+}
+#gate button:hover{background:#ff5ab0;}
+
+/* ===== CINEMATIC INTRO ===== */
+#intro{
+  position:fixed;inset:0;
+  background:radial-gradient(circle,#ff9dce,#ff2f92,#060007);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9998;
+  animation:introFade 5s ease forwards;
+}
+#intro h1{
+  font-size:6rem;font-weight:900;letter-spacing:8px;
+  background:linear-gradient(90deg,#fff,#ffd6ea,#fff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:introZoom 5s ease forwards;
+}
+@keyframes introFade{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes introZoom{0%{transform:scale(2)}100%{transform:scale(1)}}
+
+/* ===== PARTICLES ===== */
+canvas{position:fixed;inset:0;z-index:-1}
+
+/* ===== SCROLL CONTAINER ===== */
+#scroll{
+  height:100vh;overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  -webkit-overflow-scrolling:touch;
+  display:none;
+}
+
+/* ===== SCENES ===== */
+.scene{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 8%;
+  scroll-snap-align:start;
+}
+
+/* ===== GLASS CARDS ===== */
+.glass{
+  max-width:1000px;padding:90px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(32px);
+  border-radius:50px;
+  box-shadow:0 90px 250px rgba(255,0,140,.45);
+  text-align:center;
+  border:2px solid rgba(255,255,255,.18);
+}
+
+/* ===== TEXT STYLES ===== */
+h1{font-size:4.8rem;font-weight:900;margin-bottom:20px}
+h2{font-size:3rem;font-weight:800;margin-bottom:15px}
+p{line-height:2.4;font-size:1.28rem;margin-top:25px;opacity:.95;text-align:left;}
+
+/* ===== CHARACTERS ===== */
+.characters{display:flex;gap:140px;flex-wrap:wrap;justify-content:center;margin-top:50px;}
+.character{width:320px;height:320px;border-radius:50%;animation:float 7s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+.panda{background:radial-gradient(circle,#fff,#ffb6dc,#ff2f92);}
+.butterfly{background:linear-gradient(45deg,#ffd6ea,#ff5ab0,#b60063);}
+
+/* ===== FOOTER ===== */
+footer{padding:60px 0;text-align:center;font-size:1rem;color:rgba(255,255,255,.7);}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  h1{font-size:3.2rem}
+  h2{font-size:2.4rem}
+  .glass{padding:50px}
+  .characters{gap:60px}
+  p{font-size:1.1rem;line-height:2.1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate">
+  <h1>For Elena 💖</h1>
+  <input id="pwd" type="password" placeholder="Enter Password">
+  <button onclick="unlock()">Enter</button>
+</div>
+
+<!-- CINEMATIC INTRO -->
+<div id="intro"><h1>ELENA</h1></div>
+
+<canvas id="particles"></canvas>
+
+<div id="scroll">
+
+<!-- SCENE 1 — Online Connection -->
+<section class="scene">
+  <div class="glass">
+    <h1>Dear Fiancé Elena</h1>
+    <p>
+      Elena, even though we are apart, every message from you feels like a gentle touch.  
+      Your words in chats, your smile in video calls, and your patience in delayed replies make distance feel lighter.  
+      I feel your presence in every notification, your care in every emoji, and your support in every single word.  
+      Each day I learn more about you, and each day I want to be better for you — calmer, stronger, more attentive, more devoted.
+    </p>
+  </div>
+</section>
+
+<!-- SCENE 2 — Little Joys Online -->
+<section class="scene">
+  <div class="glass">
+    <h2>Little Moments</h2>
+    <p>
+      I cherish our late-night calls, the way we laugh at silly memes,  
+      the shared playlists, the tiny victories we celebrate together even through screens.  
+      These small moments are what make our bond real and unshakable.  
+      I feel every heartbeat of yours through our conversations and every thought of you strengthens my certainty that you are mine.
+    </p>
+  </div>
+</section>
+
+<!-- SCENE 3 — New Year Wish -->
+<section class="scene">
+  <div class="glass">
+    <h2>New Year</h2>
+    <p>
+      As the year changes, I want you to know, Elena, that every day with you — even online — is a gift.  
+      May this New Year bring us closer, fill our hearts with joy, and give us countless moments to cherish.  
+      I can’t wait to make our future together brighter, happier, and full of love.
+    </p>
+  </div>
+</section>
+
+<!-- SCENE 4 — Symbolic Characters -->
+<section class="scene">
+  <div class="characters">
+    <div>
+      <div class="character panda"></div>
+      <p>Protection & Calm</p>
+    </div>
+    <div>
+      <div class="character butterfly"></div>
+      <p>Growth & Freedom</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 5 — Promise -->
+<section class="scene">
+  <div class="glass">
+    <h2>My Promise</h2>
+    <p>
+      I promise to be patient when you are busy,  
+      to support you in every challenge,  
+      to laugh with you in every happy moment,  
+      and to stay connected through every silent, online day.  
+      Elena, you are my anchor, my joy, and my focus. Online or offline, I am fully yours.
+    </p>
+  </div>
+</section>
+
+<!-- SCENE 6 — Looking Ahead -->
+<section class="scene">
+  <div class="glass">
+    <h2>Looking Ahead</h2>
+    <p>
+      I imagine the day we no longer need screens to see each other,  
+      when our laughter is shared in the same room, and our hands finally meet.  
+      Until then, every message, every call, every shared song keeps us close.  
+      I am yours completely, and I can’t wait for the moments that await us.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 — With all my heart, to Elena 💖</p>
+</footer>
+
+</div>
+
+<script>
+/* ===== PASSWORD ===== */
+function unlock(){
+  if(document.getElementById("pwd").value.trim()==="Fiancé"){
+    document.getElementById("gate").style.display="none";
+    document.getElementById("scroll").style.display="block";
+  } else alert("Incorrect password");
+}
+
+/* ===== PARTICLES ===== */
+const c=document.getElementById("particles"),x=c.getContext("2d");
+let w,h,particles=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
+window.addEventListener('resize',resize);resize();
+for(let i=0;i<180;i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+1,s:Math.random()*0.5+0.3});
+(function draw(){
+x.clearRect(0,0,w,h);
+particles.forEach(p=>{x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fillStyle='rgba(255,180,230,0.6)';x.fill();p.y-=p.s;if(p.y<0)p.y=h});
+requestAnimationFrame(draw);
+})();
+
+/* ===== APPLE-STYLE SCROLL SNAP ===== */
+const sc=document.getElementById("scroll");
+let lock=false;
+sc.addEventListener("wheel",e=>{
+  e.preventDefault();
+  if(lock)return;
+  lock=true;
+  const idx=Math.round(sc.scrollTop/innerHeight)+(e.deltaY>0?1:-1);
+  sc.children[idx]?.scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>lock=false,900);
+},{passive:false});
+</script>
+
+</body>
+</html>
